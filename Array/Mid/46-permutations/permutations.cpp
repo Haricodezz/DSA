@@ -1,35 +1,26 @@
 class Solution {
 public:
-    void solve(vector<int> ip, vector<int> op, vector<vector<int>>& v) {
+    void solve(vector<int> nums, int idx, vector<vector<int>>& ans) {
 
-        if (ip.size() == 0) {
-            v.push_back(op);
+        if (idx == nums.size()) {
+            ans.push_back(nums);
             return;
         }
 
-        unordered_set<int> mp;
+        for (int i = idx; i < nums.size(); i++) {
 
-        for (int i = 0; i < ip.size(); i++) {
+            swap(nums[idx], nums[i]);
 
-            if (mp.find(ip[i]) == mp.end()) {
-                mp.insert(ip[i]);
-                int temp=ip[i];
-                ip.erase(ip.begin() + i);
-                op.push_back(temp);
-                solve(ip,op,v);
-                //backtrack
-                op.pop_back();
-                ip.insert(ip.begin() + i,temp);
-            }
+            solve(nums, idx + 1, ans);
+            swap(nums[idx], nums[i]);
         }
     }
 
     vector<vector<int>> permute(vector<int>& nums) {
-  vector<vector<int>> ans;
-  vector<int> op;
-  solve(nums,op,ans);
+        vector<vector<int>> ans;
+      
+        solve(nums, 0, ans);
 
-  return ans;
-
+        return ans;
     }
 };

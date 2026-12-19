@@ -1,39 +1,33 @@
+
 class Solution {
 public:
-    bool isPal(string& s) {
-        if (s.size() == 0 || s.size() == 1) {
-            return true;
-        }
-        int i = 0;
-        int j = s.size() - 1;
-
-        while (i <= j) {
-            if (s[i] == s[j]) {
-                i++;
-                j--;
-
-            } else {
+    bool isPal(string &s, int l, int r) {
+        while (l < r) {
+            if (s[l] != s[r])
                 return false;
-            }
+            l++;
+            r--;
         }
-
         return true;
     }
-    void solve(vector<vector<string>>& res, vector<string>& temp, string& R) {
 
-        if (R.size() == 0) {
+    void solve(int start, string &s,
+               vector<vector<string>> &res,
+               vector<string> &temp) {
+
+        if (start == s.size()) {
             res.push_back(temp);
             return;
         }
 
-        for (int i = 1; i <= R.size(); i++) {
-            string newL = R.substr(0, i);
-            string newR = R.substr(0 + i, R.size() - i);
+        for (int i = start; i < s.size(); i++) {
 
-            if (isPal(newL)) {
+            if (isPal(s, start, i)) {
 
-                temp.push_back(newL);
-                solve(res, temp, newR);
+                temp.push_back(s.substr(start, i - start + 1));
+
+                solve(i + 1, s, res, temp);
+
                 temp.pop_back();
             }
         }
@@ -43,7 +37,8 @@ public:
 
         vector<vector<string>> res;
         vector<string> temp;
-        solve(res, temp, s);
+
+        solve(0, s, res, temp);
 
         return res;
     }

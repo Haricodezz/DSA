@@ -19,7 +19,7 @@ public:
 
         return true;
     }
-    void solve(vector<vector<string>>& res, vector<string>& temp,string &L, string& R) {
+    void solve(vector<vector<string>>& res, vector<string>& temp, string& R) {
 
         if (R.size() == 0) {
             res.push_back(temp);
@@ -33,7 +33,7 @@ public:
             if (isPal(newL)) {
 
                 temp.push_back(newL);
-                solve(res, temp,newL, newR);
+                solve(res, temp, newR);
                 temp.pop_back();
             }
         }
@@ -42,9 +42,8 @@ public:
     vector<vector<string>> partition(string s) {
 
         vector<vector<string>> res;
-        string L="";
         vector<string> temp;
-        solve(res, temp,L, s);
+        solve(res, temp, s);
 
         return res;
     }

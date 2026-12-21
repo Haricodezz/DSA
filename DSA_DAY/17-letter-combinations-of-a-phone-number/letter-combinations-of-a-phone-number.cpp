@@ -1,44 +1,42 @@
+
 class Solution {
 public:
-    void solve(int index, string &digit, unordered_map<int, vector<string>>& mp,
-               string curr, vector<string>& ans) {
-        if (index == digit.size()) {
+    void solve(int index, string& digits,
+               vector<string>& mp,
+               string& curr,
+               vector<string>& ans) {
+
+        if (index == digits.size()) {
             ans.push_back(curr);
             return;
         }
 
- 
+        int d = digits[index] - '0';
 
-            
-            int d = digit[index] - '0';
+        for (char ch : mp[d]) {
 
-            for(int j=0; j<mp[d].size();j++){
-                string temp = curr;
-                temp+= mp[d][j];
+            curr.push_back(ch);
 
-           solve(index + 1, digit, mp, temp, ans);
+            solve(index + 1, digits, mp, curr, ans);
 
-            }
-
-           
-        
+            curr.pop_back();
+        }
     }
 
     vector<string> letterCombinations(string digits) {
 
-        unordered_map<int, vector<string>> mp;
+        if (digits.empty()) return {};
 
-        mp[2] = {"a", "b", "c"};
-        mp[3] = {"d", "e", "f"};
-        mp[4] = {"g", "h", "i"};
-        mp[5] = {"j", "k", "l"};
-        mp[6] = {"m", "n", "o"};
-        mp[7] = {"p", "q", "r", "s"};
-        mp[8] = {"t", "u", "v"};
-        mp[9] = {"w", "x", "y", "z"};
+        vector<string> mp = {
+            "", "", "abc", "def", "ghi",
+            "jkl", "mno", "pqrs", "tuv", "wxyz"
+        };
+
         vector<string> ans;
+        string curr = "";
 
-        solve(0,digits, mp,"",ans);
+        solve(0, digits, mp, curr, ans);
+
         return ans;
     }
 };

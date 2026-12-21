@@ -1,8 +1,9 @@
 class Solution {
 public:
-    bool isValid(string& Q, vector<string>& ans, int idx) {
+    bool isValid( vector<string>& ans, int idx) {
+        if(ans.size()==0) return true;
        int row = ans.size();
-     int  n = Q.size();
+     int  n = ans[0].size();
 // column
        for(int i = row-1;i>=0;i--){
         if(ans[i][idx]=='Q')return false;
@@ -40,7 +41,7 @@ public:
         return true;
     }
 
-    void solve(int n, vector<vector<string>>& res,vector<string> ans,int idx) {
+    void solve(int n, vector<vector<string>>& res,vector<string>& ans,int idx) {
 
         if(idx==n){
             res.push_back(ans);
@@ -51,12 +52,12 @@ public:
             string s(n, '.');
             s[i] = 'Q';
 
-            if (isValid(s, ans, i)) {
+            if (isValid( ans, i)) {
                 ans.push_back(s);
-                idx++;
-                solve(n,res,ans,idx);
+               
+                solve(n,res,ans,idx+1);
                 ans.pop_back();
-                idx--;
+               
 
             }
         }

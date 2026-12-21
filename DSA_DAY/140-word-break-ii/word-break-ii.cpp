@@ -20,16 +20,15 @@ public:
             if (mp.find(t) != mp.end()) {
                 string temp = t;
                 vector<string> suffix = solve(i + 1, s, mp, dp, visited);
-               
-                    for (auto x : suffix) {
-                        string y = temp;
 
-                        if (!x.empty())
-                            y += " " + x;
+                for (auto x : suffix) {
+                    string y = temp;
 
-                        ans.push_back(y);
-                    }
-                
+                    if (!x.empty())
+                        y += " " + x;
+
+                    ans.push_back(y);
+                }
             }
         }
         visited[start] = true;
@@ -38,16 +37,47 @@ public:
 
     vector<string> wordBreak(string s, vector<string>& wordDict) {
 
-        vector<string> ans;
-        string curr = "";
+       
+       
         int n = s.size();
         unordered_set<string> mp(wordDict.begin(), wordDict.end());
 
         vector<vector<string>> dp(n + 1);
         vector<bool> visited(n + 1, false);
 
-      return  solve(0, s, mp, dp, visited);
+      
 
-     
+
+dp[n]= {""};
+
+
+
+        for (int start = n - 1; start >= 0; start--) {
+            string t = "";
+            vector<string> ans;
+
+            for (int i = start; i < n; i++) {
+                t += s[i];
+                if (mp.find(t) != mp.end()) {
+                    vector<string> suffix = dp[i + 1];
+
+                    for (auto x : suffix) {
+                        string y = t;
+
+                        if (!x.empty())
+                            y += " " + x;
+
+                        ans.push_back(y);
+                    }
+                }
+
+              
+             dp[start] = ans;
+             
+              }
+        }
+   
+  return dp[0];
+   
     }
 };

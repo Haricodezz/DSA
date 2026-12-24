@@ -1,55 +1,54 @@
+
 class Solution {
 public:
-    long long toNum(string t) {
-        long long sum = 0;
 
-        for (int i = 0; i < t.size(); i++) {
-            sum = sum * 10 + (t[i] - '0');
-        }
+    void solve(int idx, vector<string>& ans,
+               long long curr, long long pre,
+               string& num, int target, string& sVal) {
 
-        return sum;
-    }
-    void solve(int idx, vector<string>& ans, long long curr, long long pre,
-             string& num, int target, string &sVal) {
-                
         if (idx == num.size()) {
             if (curr == target) {
-
                 ans.push_back(sVal);
             }
-
             return;
         }
 
-        long long newCurr;
-
-        string t = "";
+        long long temp = 0;
 
         for (int i = idx; i < num.size(); i++) {
+
             if (i > idx && num[idx] == '0')
                 break;
 
-            t += num[i];
-            long long temp = toNum(t);
+            temp = temp * 10 + (num[i] - '0');
 
-            newCurr = curr - pre + (pre * temp);
-            sVal = sVal + '*' + t;
+            int len = sVal.size();
 
-            solve(i + 1, ans, newCurr, pre * temp,  num, target, sVal);
-            sVal.resize(sVal.size() - t.size());
-            sVal.pop_back();
-            //-
+            // Multiplication
+            sVal += '*' + num.substr(idx, i - idx + 1);
 
-            sVal = sVal + '+' + t;
-            solve(i + 1, ans, curr + temp, temp, num, target, sVal);
-            sVal.resize(sVal.size() - t.size());
-            sVal.pop_back();
-            //+
+            long long newCurr = curr - pre + pre * temp;
 
-            sVal = sVal + '-' + t;
-            solve(i + 1, ans, curr - temp, -temp, num, target, sVal);
-            sVal.resize(sVal.size() - t.size());
-            sVal.pop_back();
+            solve(i + 1, ans, newCurr, pre * temp,
+                  num, target, sVal);
+
+            sVal.resize(len);
+
+            // Addition
+            sVal += '+' + num.substr(idx, i - idx + 1);
+
+            solve(i + 1, ans, curr + temp, temp,
+                  num, target, sVal);
+
+            sVal.resize(len);
+
+            // Subtraction
+            sVal += '-' + num.substr(idx, i - idx + 1);
+
+            solve(i + 1, ans, curr - temp, -temp,
+                  num, target, sVal);
+
+            sVal.resize(len);
         }
     }
 
@@ -57,22 +56,21 @@ public:
 
         vector<string> ans;
         string sVal;
+        long long temp = 0;
 
-        // int val = toNum(sVal);
-        string t="";
+        for (int i = 0; i < num.size(); i++) {
 
-for(int i =0;i<num.size();i++){
-    if (i > 0 && num[0] == '0')
-    break;
-    t+=num[i];
-    
-    long long temp= toNum(t);
-    sVal=t;
-        solve(i+1, ans, temp, temp, num, target, sVal);
+            if (i > 0 && num[0] == '0')
+                break;
 
-         
-           
-}
+            temp = temp * 10 + (num[i] - '0');
+
+            sVal = num.substr(0, i + 1);
+
+            solve(i + 1, ans, temp, temp,
+                  num, target, sVal);
+        }
+
         return ans;
     }
 };

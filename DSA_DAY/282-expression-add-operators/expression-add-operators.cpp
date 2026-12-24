@@ -10,7 +10,7 @@ public:
         return sum;
     }
     void solve(int idx, vector<string>& ans, long long curr, long long pre,
-               char pSign, string& num, int target, string sVal) {
+             string& num, int target, string &sVal) {
                 
         if (idx == num.size()) {
             if (curr == target) {
@@ -35,19 +35,19 @@ public:
             newCurr = curr - pre + (pre * temp);
             sVal = sVal + '*' + t;
 
-            solve(i + 1, ans, newCurr, pre * temp, '*', num, target, sVal);
+            solve(i + 1, ans, newCurr, pre * temp,  num, target, sVal);
             sVal.resize(sVal.size() - t.size());
             sVal.pop_back();
             //-
 
             sVal = sVal + '+' + t;
-            solve(i + 1, ans, curr + temp, temp, '+', num, target, sVal);
+            solve(i + 1, ans, curr + temp, temp, num, target, sVal);
             sVal.resize(sVal.size() - t.size());
             sVal.pop_back();
             //+
 
             sVal = sVal + '-' + t;
-            solve(i + 1, ans, curr - temp, -temp, '-', num, target, sVal);
+            solve(i + 1, ans, curr - temp, -temp, num, target, sVal);
             sVal.resize(sVal.size() - t.size());
             sVal.pop_back();
         }
@@ -68,7 +68,7 @@ for(int i =0;i<num.size();i++){
     
     long long temp= toNum(t);
     sVal=t;
-        solve(i+1, ans, temp, temp, '+', num, target, sVal);
+        solve(i+1, ans, temp, temp, num, target, sVal);
 
          
            

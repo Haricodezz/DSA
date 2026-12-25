@@ -35,6 +35,7 @@ public:
 
 
             maxV = max(maxV,cnt);
+            if(maxV == k) return k;
         }
 
         return maxV;

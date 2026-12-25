@@ -1,34 +1,42 @@
 class Solution {
 public:
+    // int countV(string sub) {
+    //     int cnt = 0;
+    //     for (auto x : sub) {
+    //         if (x == 'a' || x == 'e' || x == 'i' || x == 'o' || x == 'u') {
+    //             cnt++;
+    //         }
+    //     }
+    //     return cnt;
+    // }
 
-    int countV( string sub){
-        int cnt=0;
-        for(auto x: sub){
-            if(x == 'a'|| x=='e'|| x=='i'||x=='o'||x=='u'){
+    int maxVowels(string s, int k) {
+        int cnt = 0;
+        char x;
+        for (int i = 0; i < k; i++) {
+            x = s[i];
+            if (x == 'a' || x == 'e' || x == 'i' || x == 'o' || x == 'u') {
                 cnt++;
             }
         }
-return cnt;
-    }
 
-    int maxVowels(string s, int k) {
-        
-        int sum= countV(s.substr(0,k));
-      int   maxV=sum;
-        for( int i = k;i<s.size();i++){
-           string a="";
-           a+=s[i-k];
-           int x=countV(a);
-            a="";
-            a+=s[i];
-            int y= countV(a);
+        int maxV = cnt;
+        for (int i = k; i < s.size(); i++) {
+            x = s[i];
+            if (x == 'a' || x == 'e' || x == 'i' || x == 'o' || x == 'u') {
+                cnt++;
+            }
 
-            sum+=y-x;
+            x = s[i - k];
+            if (x == 'a' || x == 'e' || x == 'i' || x == 'o' || x == 'u') {
+                cnt--;
+            }
+            ;
 
 
-            maxV=max(maxV,sum);
+            maxV = max(maxV,cnt);
         }
 
-return maxV;
+        return maxV;
     }
 };

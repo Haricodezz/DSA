@@ -1,18 +1,30 @@
 class Solution {
 public:
     vector<int> toggleLightBulbs(vector<int>& bulbs) {
-        unordered_set<int> st;
 
-        for (int x : bulbs) {
-            if (st.count(x))
-                st.erase(x);
-            else
-                st.insert(x);
-        }
+unordered_map<int,int> mp;
 
-        vector<int> ans(st.begin(), st.end());
-        sort(ans.begin(), ans.end());
+for(auto x: bulbs){
 
-        return ans;
+if(mp[x]==0)
+{
+    mp[x]++;
+}
+else{
+    mp[x]--;
+}
+}
+
+vector<int> ans;
+
+for(auto x: mp){
+    if(x.second==1){
+        ans.push_back(x.first);
+    }
+}
+sort(ans.begin(),ans.end());
+return ans;
+
+
     }
 };

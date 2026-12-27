@@ -5,37 +5,29 @@ public:
         int i = 0;
         int j = 0;
 
-        double sum = 0;
+    
         int len = 0;
 
-        bool unq = false;
+        
         while (j < s.size()) {
 
             mp[s[j]]++;
-            sum++;
-            j++;
-            if (sum / mp.size() > 1.0) {
-                unq = false;
-            } else {
-                unq = true;
-            }
+           
             
-            while (!unq) {
+            
+            while (mp[s[j]]>1) {
                 mp[s[i]]--;
-                sum--;
-                if (mp[s[i] ]== 0) {
-                    mp.erase(s[i]);
-                }
-                if (sum / mp.size() > 1.0) {
-                    unq = false;
-                } else {
-                    unq = true;
-                }
+              
+                // if (mp[s[i] ]== 0) {
+                //     mp.erase(s[i]);
+                // }
+               
 
                 i++;
             }
-            if (unq)
-                len = max(len, j - i);
+            
+            len = max(len, j - i+1);
+            j++;
         }
 
         return len;

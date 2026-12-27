@@ -2,20 +2,26 @@ class Solution {
 public:
     int longestOnes(vector<int>& nums, int k) {
 
-        int i = 0, zero = 0, len = 0;
+int i=0;
+int j=0;
+int zero=0;
+int len=0;
+while(j<nums.size()){
 
-        for(int j = 0; j < nums.size(); j++) {
+if(nums[j]==0){
+    zero++;
+}
 
-            if(nums[j] == 0) zero++;
+while(zero>k)
+{
+    if(nums[i]==0) zero--;
+    i++;
+}
+len=max(len,j-i+1);
+j++;
+}
 
-            if(zero > k) {
-                if(nums[i] == 0) zero--;
-                i++;
-            }
 
-            len = max(len, j - i + 1);
-        }
-
-        return len;
+return len;
     }
 };

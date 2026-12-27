@@ -2,15 +2,16 @@ class Solution {
 public:
     string minWindow(string s, string t) {
 
-        int minLen = INT_MAX;
-        unordered_map<char, int> mp;
-        unordered_map<char, int> st;
+     int freq[126]={0};
 
-        for (auto x : t) {
-            mp[x]++;
+        for (char x : t) {
+            freq[x]++;
         }
-        int required = mp.size();
-        int formed = 0;
+
+        int missing = t.size();
+
+   
+        int minLen = INT_MAX;
         int start = 0;
         int i = 0;
         int j = 0;
@@ -18,29 +19,27 @@ public:
 
             char c = s[j];
 
-            if (mp.find(c) != mp.end()) {
+        if(freq[s[j]]>0){
+            missing--;
+        }
 
-                st[c]++;
-                if (mp[c] == st[c]) {
-                    formed++;
-                }
-            }
+            freq[s[j]]--;
 
-            while (formed == required) {
+            while (missing==0) {
 
                 if (j - i + 1 < minLen) {
                     minLen = j - i + 1;
                     start = i;
                 }
 
-                char left = s[i];
-                if (mp.find(left) != mp.end()) {
+                
 
-                    if (st[left] == mp[left]) {
-                        formed--;
-                    }
-                    st[left]--;
+                freq[s[i]]++;
+                if(freq[s[i]]>0){
+                    missing++;
                 }
+
+               
                 i++;
             }
 

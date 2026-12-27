@@ -1,6 +1,12 @@
 class Solution {
 public:
     string minWindow(string s, string t) {
+        
+        int m = s.size();
+        int n = t.size();
+
+        if (n > m)
+            return "";
 
      int freq[126]={0};
 

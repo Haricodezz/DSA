@@ -1,19 +1,20 @@
 class Solution {
 public:
     bool canJump(vector<int>& nums) {
-int n = nums.size();
-        vector<bool> dp(n + 1, false);
-        dp[n - 1] = true;
-        for (int i = n - 2; i >= 0; i--) {
+        
+int maxi=0;
 
-            for (int j = 1; j <= nums[i]; j++) {
+for(int i=0; i<nums.size();i++){
 
-                if (i+j<n && dp[i + j]) {
-                    dp[i] = true;
-                    break;
-                }
-            }
-        }
-        return dp[0];
+if(maxi<i)return false;
+
+maxi= max(maxi,i+nums[i]);
+
+if(maxi>=nums.size()-1) return true;
+
+
+}
+return true;
+
     }
 };

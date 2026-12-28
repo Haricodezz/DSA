@@ -1,28 +1,19 @@
 class Solution {
 public:
-    int dp[10000];
+    bool canJump(vector<int>& nums) {
+int n = nums.size();
+        vector<bool> dp(n + 1, false);
+        dp[n - 1] = true;
+        for (int i = n - 2; i >= 0; i--) {
 
-    bool solve(int idx, vector<int>& nums) {
-      
-        if (idx >= nums.size()-1) {
-            return true;
-        }
-        if (dp[idx] != -1) {
-            return dp[idx];
-        }
-        for (int i = 1; i <= nums[idx]; i++) {
+            for (int j = 1; j <= nums[i]; j++) {
 
-            if (solve(idx + i, nums)) {
-                return dp[idx] = true;
+                if (i+j<n && dp[i + j]) {
+                    dp[i] = true;
+                    break;
+                }
             }
         }
-
-        return dp[idx] = false;
-    }
-
-    bool canJump(vector<int>& nums) {
-        memset(dp, -1, sizeof(dp));
-
-        return solve(0, nums);
+        return dp[0];
     }
 };

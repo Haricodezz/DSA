@@ -1,0 +1,1 @@
+<h2>number-of-substrings-containing-all-three-characters Notes</h2><hr>[ Countdown 30m, actual time taken: 15m 24s ]

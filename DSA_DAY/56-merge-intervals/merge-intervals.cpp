@@ -1,6 +1,7 @@
 class Solution {
 public:
     vector<vector<int>> merge(vector<vector<int>>& intervals) {
+        // if(intervals.empty()) return {};
         vector<vector<int>> ans;
         // sort the ARRAY
         int n = intervals.size();
@@ -11,21 +12,17 @@ public:
             int a = intervals[i][0];
             int b = intervals[i][1];
             if (a <= y) {
-                if (a < x) {
-                    x = a;
-                }
-                if (b > y) {
-                    y = b;
-                }
+               y=max(y,b);
             } else {
-                vector<int> temp = {x, y};
-                ans.push_back(temp);
+               
+                ans.push_back({x,y});
                 x = a;
                 y = b;
             }
         }
-        vector<int> temp = {x, y};
-        ans.push_back(temp);
+     
+         
+                ans.push_back({x,y});
 
         return ans;
     }

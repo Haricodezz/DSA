@@ -1,36 +1,22 @@
 class Solution {
 public:
     int minGroups(vector<vector<int>>& intervals) {
-     int n = intervals.size();
 
-     vector<int> a(n);
+        map<int,int> events;
 
-     for(int i = 0;i<n;i++){
-        a[i]= intervals[i][0];
-     }   
- vector<int> b(n);
-for(int i = 0;i<n;i++){
-        b[i]= intervals[i][1];
-     }   
-sort(a.begin(),a.end());
-sort(b.begin(),b.end());
-int i=0;
-int j =0;
-int cnt=0;
-int maxC=0;
-while(i<n){
-if(a[i]<=b[j]){
-    cnt++;
-    i++;
-}else{
-    cnt--;
-    j++;
-}
-maxC= max(maxC,cnt);
+        for(auto &x : intervals) {
+            events[x[0]]++;
+            events[x[1] + 1]--;
+        }
 
+        int cnt = 0;
+        int ans = 0;
 
-}
+        for(auto &x : events) {
+            cnt += x.second;
+            ans = max(ans, cnt);
+        }
 
-return maxC;
+        return ans;
     }
 };

@@ -2,30 +2,24 @@ class Solution {
 public:
     int singleNumber(vector<int>& nums) {
 
-        int arr[32]={0};
+        
+        uint32_t ans=0;
 
         for (int i = 0; i < 32; i++)
 
-        {
+        {  int cnt=0;
             for (auto x : nums) {
 
                 if ((x >> i) & 1) {
-                    arr[i]++;
+                    cnt++;
                 }
+            }
+            if(cnt%3==1){
+                ans|= uint32_t(1)<<i;
             }
         }
 
-int n=0;
-for( int i=0; i< 31; i++){
-if( (arr[i]%3)==1){
-    n=n|(1<<i);
-}
+        return bit_cast<int>(ans);
 
-}
-if( arr[31]%3==1){
-    n-= 1LL<<31;
-}
-
-return n;
     }
 };

@@ -8,6 +8,7 @@ xorr^=nums[i];
          }
 
 int rightmost= (xorr&(1ll*xorr-1))^xorr;
+
 int b1=0;
 int b2=0;
 

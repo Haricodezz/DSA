@@ -1,6 +1,6 @@
 class Solution {
 public:
-    void solve(int idx, vector<string>& ans, int n, int k, string curr) {
+    void solve(int idx, vector<string>& ans, int n, int k, string curr,bool preOne) {
 
         if (idx == n) {
 
@@ -20,19 +20,19 @@ public:
         }
 
         curr += "0";
-        solve(idx + 1, ans, n, k, curr);
+        solve(idx + 1, ans, n, k, curr,false);
         curr.pop_back();
         
-        if(idx==0 || curr.back()=='0')
+        if(!preOne)
       {  curr += "1";
 
-        solve(idx + 1, ans, n, k, curr);
+        solve(idx + 1, ans, n, k, curr,true);
         curr.pop_back();}
     }
     vector<string> generateValidStrings(int n, int k) {
         vector<string> ans;
       
-        solve(0, ans, n, k, "");
+        solve(0, ans, n, k, "",false);
         return ans;
     }
 };

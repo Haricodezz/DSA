@@ -1,25 +1,11 @@
 class Solution {
 public:
     int findCenter(vector<vector<int>>& edges) {
-        int n = edges.size();
-        unordered_map<int,int> mp;
+        
+int a=edges[0][0];
+int b= edges[0][1];
 
-        for(auto x:edges){
-
-            int a=x[0];
-            int b= x[1];
-
-            mp[a]++;
-            mp[b]++;
-            
-
-
-        }
-        int ans;
-
-        for(auto x: mp){
-            if(x.second==n) ans=x.first;
-        }
-return ans;
+if(a==edges[1][0] || a== edges[1][1]) return a;
+ return b;
     }
 };

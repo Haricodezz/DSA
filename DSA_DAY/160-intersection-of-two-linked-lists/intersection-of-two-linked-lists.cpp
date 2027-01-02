@@ -9,55 +9,48 @@
 class Solution {
 public:
     ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
-        
-        ListNode* l1= headA;
-  ListNode* l2= headB;
-
-while(l1!=nullptr && l2!=nullptr){
-
-l1=l1->next;
-l2=l2->next;
-
-  }
-ListNode* temp1=headA;
-ListNode* temp2=headB;
-  if(l1==nullptr && l2!=nullptr){
-temp1=headB;
-temp2=headA;
-  }
-    if(l1!=nullptr && l2==nullptr){
-temp1=headA;
-temp2=headB;
-  }
-
- int i=0;
-  while(l1!=nullptr){
-i++;
-l1=l1->next;
-
-  }
-
-   while(l2!=nullptr){
-i++;
-l2=l2->next;
-
-  }
-
-while(i>0 && temp1!=nullptr){
-    temp1=temp1->next;
-    i--;
-}
-
-while(temp1!=temp2 ){
-temp1=temp1->next;
-temp2=temp2->next;
-
-}
-  
-  return temp1;
+      ListNode* A= headA;
+      ListNode* B=headB;
 
 
+    int a=0;
+      while(A!=nullptr){
+        A=A->next;
+        a++;
+      }  
 
+        int b=0;
+      while(B!=nullptr){
+        B=B->next;
+        b++;
+      } 
+
+    A=headA;
+    B=headB;
+
+
+    if(a<b){
+        while(b-a>0){
+            b--;
+            B=B->next;
+
+        }
+
+    }else if( b<a){
+            while(a-b>0){
+                a--;
+                A=A->next;
+            }
+
+        }
+
+    while(A!=B){
+         A=A->next;
+        B=B->next;
+ 
+    }
+
+return A;
 
     }
 };

@@ -10,14 +10,39 @@
  */
 class Solution {
 public:
+
+ ListNode* rev(ListNode* head){
+        
+        if(head==nullptr|| head->next==nullptr){
+            return head;
+        }
+        
+        ListNode* prev=head;
+        ListNode* mover=head->next;
+        prev->next=nullptr;
+        while(mover!=nullptr){
+            
+            ListNode* temp= mover->next;
+            
+            mover->next= prev;
+            prev= mover;
+            mover= temp;
+            
+            
+        }
+    head= prev;
+    
+    return head;   
+    
+    }
     bool isPalindrome(ListNode* head) {
 
         ListNode* slow = head;
         ListNode* fast = head;
 
-        string s = "";
+    
         while (fast != nullptr && fast->next != nullptr) {
-            s += ('0' + slow->val);
+        
             slow = slow->next;
 
             fast = fast->next->next;
@@ -26,17 +51,17 @@ public:
         if (fast != nullptr)
             slow = slow->next;
 
-        reverse(s.begin(), s.end());
-int i =0;
-        while (slow != nullptr) {
-            char c= '0' + slow->val;
-            if(s[i]!=c) return false;
-            i++;
+       slow= rev(slow);
+        fast= head;
+        while (slow != nullptr && fast!=nullptr) {
+           
+            if(fast->val!=slow->val) return false;
+       
             slow=slow->next;
-
+            fast=fast->next;
         }
 
 
-        return i==s.size();
+        return true;
     }
 };

@@ -16,62 +16,32 @@ public:
 
         ListNode* mover = head;
         int carry = 0;
-        while (l1 != nullptr && l2 != nullptr) {
+        while (l1 != nullptr || l2 != nullptr || carry != 0) {
+            int sum = 0;
 
-            int a = l1->val;
-            int b = l2->val;
-            int val1 = a + b + carry;
-            carry = val1 / 10;
-            int val2 = val1 % 10;
-            ListNode* temp = new ListNode(val2);
-            mover->next = temp;
-            mover = temp;
-            l1 = l1->next;
-            l2 = l2->next;
-        }
-
-        while (l1 != nullptr) {
-            int a = l1->val;
-            int val2;
-            if (carry != 0) {
-                int val1 = a + carry;
-                carry = val1 / 10;
-                 val2 = val1 % 10;
-            }else{
-                 val2=a;
+            if (l1 != nullptr) {
+                sum += l1->val;
+                l1 = l1->next;
             }
-            ListNode* temp = new ListNode(val2);
-            mover->next = temp;
-            mover = temp;
-            l1 = l1->next;
-        }
-         while (l2 != nullptr) {
-            int a = l2->val;
-             int val2;
-            if (carry != 0) {
-                int val1 = a + carry;
-                carry = val1 / 10;
-               val2 = val1 % 10;
-            }else{
-                 val2=a;
+
+            if (l2 != nullptr) {
+                sum += l2->val;
+                l2 = l2->next;
             }
-            ListNode* temp = new ListNode(val2);
-            mover->next = temp;
-            mover = temp;
-            l2 = l2->next;
-        }
-        
-        if(carry!=0){
 
-            ListNode* temp = new ListNode(carry);
+            if (carry != 0)
+                sum += carry;
+
+            carry = sum / 10;
+            int val1 = sum % 10;
+            ListNode* temp = new ListNode(val1);
             mover->next = temp;
             mover = temp;
         }
 
-        ListNode* temp=head;
-        head=head->next;
+        ListNode* temp = head;
+        head = head->next;
         delete temp;
         return head;
-
     }
 };
